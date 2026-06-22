@@ -1,0 +1,11 @@
+queryid,query,calls,total_time,mean_time,rows
+"1001","SELECT * FROM orders WHERE user_id = $1 AND status = $2 ORDER BY created_at DESC LIMIT $3",152,245320.5,1613.9,3040
+"1002","SELECT id, name, email FROM users WHERE email = $1",245,45678.3,186.4,245
+"1003","SELECT u.name, SUM(o.amount) as total FROM users u JOIN orders o ON u.id = o.user_id WHERE u.country = $1 AND o.created_at >= $2 GROUP BY u.id ORDER BY total DESC",88,342156.7,3888.1,4400
+"1004","SELECT category_id, COUNT(*), AVG(price) FROM products WHERE status = $1 AND created_at BETWEEN $2 AND $3 GROUP BY category_id ORDER BY COUNT(*) DESC",36,156789.2,4355.3,864
+"1005","SELECT p.id, p.name, p.price, c.name as category FROM products p LEFT JOIN categories c ON p.category_id = c.id WHERE p.price > $1 AND p.stock_quantity < $2",72,89324.1,1240.6,36000
+"1006","SELECT DATE(created_at) as date, COUNT(*) as count, SUM(amount) as revenue FROM orders WHERE status = $1 AND created_at >= $2 GROUP BY DATE(created_at) ORDER BY date DESC LIMIT $3",24,123456.8,5144.0,720
+"1007","SELECT COUNT(*) FROM orders WHERE status = $1 AND user_id = $2",520,78234.5,150.5,520
+"1008","UPDATE users SET last_login = CURRENT_TIMESTAMP WHERE id = $1",1200,45230.1,37.7,1200
+"1009","SELECT * FROM products WHERE name ILIKE $1 ORDER BY created_at DESC LIMIT 10",450,167890.3,373.1,4500
+"1010","SELECT user_id, COUNT(*) as order_count FROM orders WHERE created_at >= $1 GROUP BY user_id HAVING COUNT(*) > $2 ORDER BY order_count DESC LIMIT 100",56,98765.4,1763.7,560
